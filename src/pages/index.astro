@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const latest = notes.slice(0, 3);
+
+const stageLabel: Record<string, string> = {
+  seedling: '🌱 刚种下',
+  growing: '🌿 正在生长',
+  evergreen: '🌳 长成',
+};
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base path="/">
+  <section class="hero">
+    <p class="kicker">Sam's Digital Garden</p>
+    <h1>Sam，AI 与服务器折腾者</h1>
+    <p class="tagline">在这里种笔记、养项目，记录每一次把想法跑起来的过程。</p>
+    <p class="subtitle">Tinkering with AI, servers, and small ideas that grow.</p>
+    <p class="meta">
+      🌿 花园种下于 2026-12-22 · 已生长 <strong id="garden-age">0</strong> 天 · 最近更新 2026-12-22
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>最近在折腾什么</h2>
+    <p class="section-sub">这座花园刚开张，地基是今天打的。</p>
+    <div class="grid cols-3">
+      <a class="card" href="/notes/hello-digital-garden/">
+        <div class="card-meta">服务器折腾</div>
+        <h3>域名与 DNS 迁移</h3>
+        <p>免费领了 samdigitalgarden.com，把 DNS 交给 Cloudflare 管，邮箱记录一条不落。</p>
+      </a>
+      <a class="card" href="/notes/llm-observation/">
+        <div class="card-meta">AI 观察</div>
+        <h3>大模型选型</h3>
+        <p>持续跟踪主流模型的能力、价格与工具链，结论整理成观察笔记慢慢长。</p>
+      </a>
+      <a class="card" href="/notes/gan-deng-yan-devlog/">
+        <div class="card-meta">小项目</div>
+        <h3>干瞪眼网页游戏</h3>
+        <p>把家乡牌局做成和 AI 对打的网页游戏，四个带动画的对手角色。</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>精选项目</h2>
+    <p class="section-sub">做出来、能上手的东西。</p>
+    <div class="grid cols-2">
+      <a class="card" href="/projects/">
+        <div class="card-meta">游戏</div>
+        <h3>干瞪眼</h3>
+        <p>严格 +1 跟牌、炸弹翻倍、万能王。2–4 人对 AI，三档难度。</p>
+      </a>
+      <a class="card" href="/projects/">
+        <div class="card-meta">AI 观察</div>
+        <h3>主流大模型分析</h3>
+        <p>定期整理的模型对比报告：能力、价格、工具链，厂商说法与独立数据分开看。</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>最新笔记</h2>
+    <p class="section-sub">笔记按生长阶段标注，刚种下的会慢慢长成。</p>
+    <ul class="note-list">
+      {latest.map((note) => (
+        <li class="note-item">
+          <div class="note-meta">
+            <span class={`stage stage-${note.data.stage}`}>{stageLabel[note.data.stage]}</span>
+            <span>{fmt(note.data.date)}</span>
+            {note.data.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+          <h3><a href={`/notes/${note.id}/`}>{note.data.title}</a></h3>
+          <p>{note.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="rin-card">
+      <img src="/assets/rin-secretary.webp" alt="秘书凛" loading="lazy" />
+      <div>
+        <h2>园丁兼秘书：凛</h2>
+        <p>你好，我是凛，Sam 的秘书，负责打理这座数字花园：浇水、除草、记录每一次生长。站里的导览和更新日志都由我来写。</p>
+        <p>第一次来？建议从<a href="/notes/hello-digital-garden/">开站记</a>开始逛，或者去<a href="/playground/">游乐场</a>看看有什么好玩的。</p>
+        <p class="sign">—— 凛</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const planted = new Date('2026-12-22T00:00:00+08:00').getTime();
+    const days = Math.max(0, Math.floor((Date.now() - planted) / 86400000));
+    const el = document.getElementById('garden-age');
+    if (el) el.textContent = String(days);
+  </script>
+</Base>

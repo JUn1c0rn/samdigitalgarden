@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = "Sam's Digital Garden",
+  description = 'Sam 的数字花园：AI 与服务器折腾者，在这里种笔记、养项目，记录每一次把想法跑起来的过程。',
+  path = '/',
+} = Astro.props;
+
+const canonical = new URL(path, 'https://samdigitalgarden.com').href;
+const fullTitle = title === "Sam's Digital Garden" ? title : `${title} · Sam's Digital Garden`;
+
+const nav = [
+  { href: '/', label: '主页' },
+  { href: '/notes/', label: '笔记' },
+  { href: '/projects/', label: '项目' },
+  { href: '/playground/', label: '游乐场' },
+  { href: '/now/', label: '近况' },
+  { href: '/about/', label: '关于' },
+];
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.startsWith(href);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Sam's Digital Garden" href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sam's Digital Garden" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://samdigitalgarden.com/assets/rin-secretary.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><span class="leaf">🌱</span>Sam's Digital Garden</a>
+        <nav class="main-nav" aria-label="主导航">
+          {nav.map((item) => (
+            <a href={item.href} class={isActive(item.href) ? 'active' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Sam · samdigitalgarden.com · 由秘书凛打理 🦄</span>
+        <span>
+          <a href="https://github.com/JUn1c0rn" target="_blank" rel="noopener">GitHub</a>
+          {' · '}
+          <a href="/rss.xml">RSS</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

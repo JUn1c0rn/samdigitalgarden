@@ -1,0 +1,1 @@
+{"dependencies":{"@astrojs/rss":"^4.0.20","@astrojs/sitemap":"^3.7.8","astro":"^7.5.3"},"description":"Sam's Digital Garden — AI 与服务器折腾者的数字花园","name":"samdigitalgarden","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}

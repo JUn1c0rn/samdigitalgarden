@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="项目" description="Sam 的项目：干瞪眼网页游戏、主流大模型分析、数字花园本身。" path="/projects/">
+  <div class="page-head">
+    <h1 class="page-title">项目</h1>
+    <p class="section-sub">做出来、能上手、还在继续长的东西。</p>
+  </div>
+
+  <section class="block">
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="card-meta">游戏 · 开发中</div>
+        <h3>干瞪眼</h3>
+        <p>把家乡牌局做成网页游戏：严格 +1 跟牌、炸弹翻倍、万能王，2–4 人对 AI，三档难度，四个带六种动画状态的对手角色。</p>
+        <p style="margin-top: 10px;"><a href="/notes/gan-deng-yan-devlog/">开发记录 →</a></p>
+      </div>
+      <div class="card">
+        <div class="card-meta">AI 观察 · 持续更新</div>
+        <h3>主流大模型分析</h3>
+        <p>定期整理的主流模型对比：能力、价格、速度、工具链。厂商公布数字与独立评测分开标注，结论服务于真实选型。</p>
+        <p style="margin-top: 10px;"><a href="/notes/llm-observation/">观察笔记 →</a></p>
+      </div>
+      <div class="card">
+        <div class="card-meta">个人站 · 本站</div>
+        <h3>Sam's Digital Garden</h3>
+        <p>你正在看的这个站。Astro 静态生成，Cloudflare Pages 托管，域名注册与 DNS 分家管理。秘书凛负责打理。</p>
+        <p style="margin-top: 10px;"><a href="/notes/hello-digital-garden/">开站记 →</a></p>
+      </div>
+      <div class="card">
+        <div class="card-meta">敬请期待</div>
+        <h3>下一个小玩具</h3>
+        <p>游乐场里会陆续放能直接在浏览器里玩的小东西。想法已经在苗圃里了。</p>
+        <p style="margin-top: 10px;"><a href="/playground/">去游乐场 →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
